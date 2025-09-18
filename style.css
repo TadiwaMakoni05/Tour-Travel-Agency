@@ -108,11 +108,11 @@ nav{
     background-color: var(--extra-light);
     border-bottom: 1px solid var(--text-light);
     transition: 0.5s;
-    z-index: -1;
-    transform: translate(-100%);
+    z-index: 5;
+    transform: translateX(-100%);
 }
 .nav__links.open{
-    transform:translateY(0) ;
+    transform: translateX(0);
 }
 .nav__links a{
     font-family: var(--header-font);
@@ -237,8 +237,7 @@ nav{
 }
 
 .destination__card img{
-    width: 550px;
-    height: 600px;
+    width: 100%;
     object-fit: cover;
 }
 .destination_content{
@@ -330,9 +329,6 @@ nav{
     padding-block: 4rem;
   }
   
-  .swiper-slide {
-    max-width: calc((var(--max-width) / 3) - 1.5rem);
-  }
   
   .client__card {
     padding: 2rem 1rem;
@@ -474,7 +470,49 @@ nav{
     color: var(--text-light);
     text-align: center;
   }
-@media(width > 768px){
+
+@media (max-width: 575px) {
+    .header__container h1 {
+        font-size: 3rem;
+        line-height: 4rem;
+    }
+    .header__container h1 span {
+        font-size: 4rem;
+    }
+    .header__container p {
+        font-size: 1.5rem;
+    }
+
+    .discount h2 {
+        font-size: 2rem;
+    }
+    .discount__container h2 span {
+        font-size: 1.5rem;
+    }
+
+    .swiper-slide {
+        max-width: 90%;
+    }
+
+    .subscribe__container h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .feature__container, .destination__grid, .package__grid, .footer__container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .swiper-slide {
+        max-width: calc(50% - 1rem);
+    }
+}
+
+@media (min-width: 768px){
+    .swiper-slide {
+        max-width: calc((var(--max-width) / 3) - 1.5rem);
+    }
     nav{
         padding: 2rem 1rem;
         display: flex;
@@ -532,7 +570,7 @@ nav{
   }
 
 }
-@media(width > 1024px){
+@media (min-width: 1024px){
     .destination__grid{
         gap: 2rem;
     }
